@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="K9 TRAINER">
+<title>K9 TRAINER</title>
+<style>
+:root{--bg:#0d1017;--panel:#171c27;--panel2:#202737;--text:#f5f7fb;--muted:#9aa5b7;--line:#30394a;--accent:#9275ff;--accent2:#b3a2ff;--good:#43c99a;--danger:#ff7777;--shadow:0 12px 32px #0005}
+[data-theme="light"]{--bg:#f4f6fb;--panel:#fff;--panel2:#edf0f7;--text:#171b27;--muted:#687386;--line:#dce1eb;--accent:#7055e8;--accent2:#5940c7;--good:#168b65;--danger:#d84b58;--shadow:0 12px 32px #26334a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;transition:.2s;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:480px;min-height:100vh;margin:auto;padding-bottom:94px;background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);padding:18px 20px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:19px}.brand span{color:var(--accent)}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:13px;padding:9px 11px}
+main{padding:20px}.eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:1.4px}.hero{padding:22px;border-radius:24px;background:linear-gradient(135deg,#282044,#171c2b 70%);color:white;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+[data-theme="light"] .hero{background:linear-gradient(135deg,#6552bc,#28334d)}
+.hero:after{content:"K9";position:absolute;right:10px;bottom:-38px;font-size:140px;font-weight:1000;color:#ffffff0d}
+h1{font-size:26px;line-height:1.25;margin:9px 0}.hero p{color:#d5d1e9;font-size:13px;line-height:1.55;max-width:285px}
+.primary{background:var(--accent);color:white;border:0;border-radius:13px;padding:12px 16px;font-weight:800}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:13px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+.tile{min-height:105px;text-align:left;color:var(--text)}.tile .emoji{font-size:23px}.tile strong{display:block;margin:8px 0 3px}.tile small{color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.pill{display:inline-block;background:var(--panel2);border:1px solid var(--line);padding:5px 9px;border-radius:99px;font-size:10px;color:var(--muted);font-weight:800}
+.pill.accent{background:color-mix(in srgb,var(--accent) 17%,var(--panel));color:var(--accent2);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.training{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}.training:last-child{border:0}.symbol{width:42px;height:42px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 0}nav button b{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--accent2);font-weight:900}
+input,textarea,select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}textarea{min-height:85px;resize:vertical}.field{margin:13px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}
+.listitem{width:100%;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:15px;padding:14px;margin:6px 0}
+.detailhero{border-radius:19px;background:linear-gradient(135deg,#30284c,#192131);padding:20px;color:white;margin-bottom:15px}
+.steps{padding-left:20px;line-height:1.85;font-size:13.5px;margin:0}
+.routebox{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:15px;padding:15px;font-size:13px;line-height:1.8}
+.routebox ol{margin:0;padding-left:18px}
+.routebox li{margin-bottom:8px}
+.routebox li:last-child{margin-bottom:0}
+.gradetabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px}
+.gradetab{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.gradetab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.pacegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.paceitem{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px;font-size:12px;line-height:1.55}
+.paceitem b{color:var(--accent2);display:block;margin-bottom:2px}
+.notice{background:color-mix(in srgb,var(--good) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 30%,var(--line));border-radius:13px;padding:12px;font-size:12.5px;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel2);border-radius:12px;padding:12px}.stat b{display:block;font-size:14px;margin-top:5px}
+.de{display:block;font-size:11px;color:var(--accent2);font-weight:700;letter-spacing:.3px;margin-top:2px}
+ruby{ruby-position:under;ruby-align:center}rt{font-size:.6em;color:var(--accent2);font-weight:700;letter-spacing:.2px}
+.hidden{display:none!important}.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0}
+</style>
+</head>
+<body data-theme="dark">
+<div class="app">
+<header>
+  <div class="brand">K9 <span>TRAINER</span></div>
+  <div class="row" style="gap:6px">
+    <button class="iconbtn" onclick="showInstallHelp()" title="앱 설치 안내">📲</button>
+    <button class="iconbtn" onclick="toggleTheme()" id="themeBtn" aria-label="테마 변경">☀️</button>
+  </div>
+</header>
+<main id="view"></main>
+<nav>
+<button data-tab="home" class="active" onclick="go('home')"><b>⌂</b>홈</button>
+<button data-tab="library" onclick="go('library')"><b>▤</b>훈련사전</button>
+<button data-tab="logs" onclick="go('logs')"><b>◷</b>훈련 일지</button>
+<button data-tab="dog" onclick="go('dog')"><b>♧</b>내 반려견</button>
+</nav>
+</div>
+<script>
+const PACING_GUIDE = [
+  {title:'기본자세 (Grundstellung)', desc:'훈련사 왼편에 개가 바르게 앉아 어깨뼈가 훈련사 왼쪽 무릎선과 일치하며 시선을 집중합니다.'},
+  {title:'상보 (보통 걸음)', desc:'자연스럽고 경쾌한 일상 보폭으로 직진하며 개는 줄을 당기거나 처지지 않고 나란히 걷습니다.'},
+  {title:'속보 (뜀걸음)', desc:'상보에서 즉시 리드미컬한 구보로 전환하며, 개 역시 흥분하거나 점프하지 않고 속도를 맞춥니다.'},
+  {title:'완보 (느린 걸음)', desc:'현저히 느린 보폭으로 전환할 때도 개가 앞서 나가지 않고 훈련사 무릎선을 유지합니다.'},
+  {title:'90° / 180° 방향 전환', desc:'좌회전·우회전(각 90°) 및 뒤로 돌기(180° U턴) 시 보폭을 흐트러뜨리지 않고 밀착 회전합니다.'},
+  {title:'정지 자동 앉아', desc:'훈련사가 걸음을 멈추면 별도의 구두 명령 없이 개가 즉시 왼편에 반듯하게 앉습니다.'}
+];
+
+const lessons=[
+{
+  id:'sit',name:'앉아',de:'Sitz',cat:'기초 복종',lv:'초급',level:'초급',time:'3~5분',gear:'간식',
+  goal:'신호에 따라 엉덩이를 바닥에 대고 앉는 기본 행동을 학습합니다.',
+  steps:[
+    '간식을 반려견의 코 앞에 보여줍니다.',
+    '간식을 천천히 머리 뒤쪽으로 이동해 자연스럽게 앉도록 유도합니다.',
+    '엉덩이가 바닥에 닿는 순간 표시어(예: “Fein”)와 함께 보상합니다.',
+    '동작이 안정되면 말 신호를 동작보다 먼저 제시합니다.'
+  ],
+  success:'한 번의 신호에 편안하게 앉고 2~3초 유지하면 다음 단계로 진행합니다.',
+  caution:'엉덩이를 손으로 누르거나 목줄을 당겨 앉히지 마세요.'
+},
+{
+  id:'down',name:'엎드려',de:'Platz',cat:'기초 복종',lv:'초급',level:'초급',time:'3~5분',gear:'간식·매트',
+  goal:'신호에 따라 팔꿈치와 몸통을 바닥으로 내리는 행동을 학습합니다.',
+  steps:[
+    '앉은 자세 또는 선 자세에서 간식을 코 앞에 둡니다.',
+    '간식을 앞발 사이 바닥 쪽으로 천천히 내립니다.',
+    '가슴과 팔꿈치가 바닥에 닿으면 표시하고 보상합니다.',
+    '짧은 유지 시간을 보상하며 점진적으로 늘립니다.'
+  ],
+  success:'신호 후 부드럽게 엎드리고 짧게 자세를 유지합니다.',
+  caution:'관절이나 허리 통증이 의심되면 중단하고 수의사와 상담하세요.'
+},
+{
+  id:'stay',name:'기다려',de:'Bleib',cat:'기초 복종',lv:'초급',level:'초급',time:'3~5분',gear:'간식',
+  goal:'현재 자세를 유지한 채 해제 신호를 기다리는 행동을 학습합니다.',
+  steps:[
+    '앉거나 엎드린 자세에서 시작합니다.',
+    '1초 유지 후 돌아와 보상합니다.',
+    '성공하면 시간, 거리, 주변 자극 중 한 요소만 조금씩 높입니다.',
+    '해제 신호(예: “끝”)를 일관되게 사용합니다.'
+  ],
+  success:'짧은 시간부터 자세를 유지하고 해제 신호에 반응합니다.',
+  caution:'시간·거리·자극을 한꺼번에 높이지 마세요.'
+},
+{
+  id:'heel',name:'힐워크 (각측행진)',de:'Fuß / Leinenführigkeit',cat:'기초 복종',lv:'초급',level:'초급',time:'5~10분',gear:'간식·리드줄',
+  goal:'핸들러 왼쪽 무릎선의 정해진 위치에서 보행 속도와 방향을 맞추는 훈련입니다.',
+  pacing: true,
+  steps:[
+    '정지 상태에서 핸들러 왼쪽 무릎 옆 기본자세를 알려줍니다.',
+    '개가 그 위치에 들어오면 즉시 표시하고 보상합니다.',
+    '상보(보통 걸음)로 한두 걸음 이동한 뒤 위치를 유지하면 보상합니다.',
+    '성공률에 따라 직선 거리, 좌우 회전, 속도 변화를 점진적으로 늘립니다.'
+  ],
+  success:'짧은 구간에서 느슨한 리드줄과 안정적인 왼쪽 무릎 위치를 유지합니다.',
+  caution:'목줄을 강하게 당기지 말고, 개의 체형과 보행 상태에 맞춰 진행하세요.'
+},
+{
+  id:'recall',name:'리콜 (초호)',de:'Hier',cat:'기초 복종',lv:'초급',level:'초급',time:'3~5분',gear:'긴 리드줄·고가치 보상',
+  goal:'이름 또는 호출 신호(“와”/“Hier”)에 핸들러 정면으로 돌아오는 행동을 학습합니다.',
+  steps:[
+    '방해가 적은 실내에서 가까운 거리로 시작합니다.',
+    '밝은 목소리로 호출하고 개가 다가오면 정면에서 충분히 보상합니다.',
+    '거리와 환경 자극을 한 단계씩 높입니다.',
+    '야외에서는 안전한 긴 리드줄로 성공 경험을 쌓습니다.'
+  ],
+  success:'안전한 환경에서 호출 신호에 빠르고 즐겁게 돌아옵니다.',
+  caution:'위험한 도로 주변에서 목줄 없이 시험하지 마세요.'
+},
+{
+  id:'target',name:'핸드 타깃',de:'Handtarget',cat:'기초 복종',lv:'초급',level:'초급',time:'2~4분',gear:'간식',
+  goal:'손바닥이나 타깃에 코를 대는 행동을 학습해 위치 유도 등에 활용합니다.',
+  steps:[
+    '손바닥을 개 코 가까이에 조용히 제시합니다.',
+    '코가 손에 닿는 순간 표시하고 보상합니다.',
+    '손의 위치를 조금씩 바꾸며 타깃을 따라오도록 합니다.',
+    '행동이 익숙해지면 “터치” 신호를 붙입니다.'
+  ],
+  success:'제시된 손바닥에 자발적으로 코를 접촉합니다.',
+  caution:'얼굴을 밀거나 억지로 접촉시키지 마세요.'
+},
+{
+  id:'agility',name:'점프 기초',de:'Sprung-Grundlagen',cat:'스포츠 훈련',lv:'초급',level:'초급',time:'3~5분',gear:'낮은 장애물·보상',
+  goal:'낮고 안전한 장애물을 자신감 있게 통과하는 기초를 만듭니다.',
+  steps:[
+    '장애물 없이 양옆을 지나가며 환경에 익숙해집니다.',
+    '바닥에 놓은 막대나 매우 낮은 높이부터 시작합니다.',
+    '개가 자발적으로 통과하면 즉시 보상합니다.',
+    '자세와 착지가 안정적일 때만 난도를 천천히 높입니다.'
+  ],
+  success:'긴장 없이 낮은 장애물을 통과하고 안정적으로 착지합니다.',
+  caution:'성장기 강아지, 관절·허리 문제가 있는 개에게 반복 점프나 높은 점프를 시키지 마세요.'
+},
+{
+  id:'disc',name:'디스크 기초',de:'Disc-Grundlagen',cat:'스포츠 훈련',lv:'초급',level:'초급',time:'3~5분',gear:'부드러운 개 전용 디스크',
+  goal:'디스크에 대한 긍정적인 관심과 안전한 물기·교환 행동을 형성합니다.',
+  steps:[
+    '디스크를 바닥에서 굴리거나 짧게 움직여 관심을 유도합니다.',
+    '개가 코로 건드리거나 부드럽게 물면 보상합니다.',
+    '짧은 거리의 낮은 롤링부터 시작합니다.',
+    '흥미가 유지되는 동안 짧게 끝냅니다.'
+  ],
+  success:'디스크를 즐겁게 추적하고 안전하게 물고 돌아옵니다.',
+  caution:'딱딱한 플라스틱 원반이나 높고 긴 점프를 강요하지 마세요.'
+},
+{
+  id:'tracking',name:'냄새 추적 기초',de:'Fährten-Grundlagen',cat:'작업견 훈련',lv:'초급',level:'기초',time:'3~5분',gear:'하네스·긴 리드줄·보상',
+  goal:'바닥의 냄새 흔적을 따라가며 탐색하는 기초 행동을 만듭니다.',
+  steps:[
+    '조용하고 안전한 잔디 구역을 선택합니다.',
+    '짧고 단순한 직선 냄새 흔적을 만들고 끝에 보상을 둡니다.',
+    '개가 코를 사용해 탐색하도록 충분한 시간을 줍니다.',
+    '성공하면 흔적 길이와 난도를 조금씩 높입니다.'
+  ],
+  success:'핸들러의 유도에만 의존하지 않고 코를 사용해 흔적을 탐색합니다.',
+  caution:'작업견 훈련은 안전과 복지를 우선하고, 전문 지도자의 감독 아래 진행하세요.'
+},
+{
+  id:'indication',name:'수동 지시 기초',de:'Passives Anzeigen – Grundlagen',cat:'작업견 훈련',lv:'초급',level:'기초',time:'2~4분',gear:'매트·보상',
+  goal:'특정 대상이나 위치를 발견했을 때 차분한 정지 행동을 형성하는 기초 개념입니다.',
+  steps:[
+    '매트 위에서 차분히 머무는 행동을 보상합니다.',
+    '짧은 시간의 안정된 자세를 보상합니다.',
+    '전문가가 설계한 안전한 냄새 탐색 과제와 점진적으로 연결합니다.',
+    '환경이 바뀌어도 안정된 행동을 유지하는지 확인합니다.'
+  ],
+  success:'흥분하거나 물어뜯지 않고 차분한 정지 행동을 보입니다.',
+  caution:'실제 탐지·경비·보호 작업은 독립적으로 시도하지 말고 자격 있는 전문가의 감독을 받으세요.'
+},
+{
+  id:'bh',name:'반려견 동반시험 (BH-VT)',de:'Begleithundprüfung (FCI / KKF / KKC)',cat:'스포츠 훈련',lv:'중급',level:'단일 등급 (1부·2부)',time:'10~15분',gear:'일반 리드줄(1m 내외)·보상·4인 이상 군중 보조',
+  goal:'FCI 및 한국애견연맹(KKF)·한국애견협회(KKC) 규정에 따른 동반견 시험(BH)의 1부 훈련장 복종 코스와 2부 도심 사회성 평가 동선을 완수합니다.',
+  pacing: true,
+  grades:[
+    {
+      label:'1부: 훈련장 복종 (Part A)',
+      summary:'총점 60점 중 42점(70%) 이상 획득 시 2부 진출 자격 부여 (리드 착용 → 오프리드 순 진행)',
+      route:[
+        '① [과목 1: 줄 매고 각측 보행 (Leinenführigkeit)] 출발선 보고 → 직선 상보 50보 전진 → 뒤로 돌기(180° U턴) → 직선 상보 10~15보 후 속보(뜀걸음) 10~15보 → 완보(느린 걸음) 10~15보 → 상보 복귀 → 우회전(90°) → 직선 → 우회전(90°) → 직선 → 뒤로 돌기(180°) → 직선 중 정지(자동 앉아) → 좌회전(90°) 후 군중 진입',
+        '② [군중(4인 이상) 8자 통과] 움직이는 4인 이상 군중 사이로 8자(∞) 동선 보행 → 군중 내 정지 1회(자동 앉아) → 군중 이탈 후 기본자세 정렬',
+        '③ [과목 2: 줄 풀고 각측 보행 (Freifolge)] 리드줄 해제 후 위 ①번과 동일한 직선·속도 전환(상보·속보·완보)·회전 동선 수행 (단, 군중 통과는 1회만 실시하거나 협회 세부 요강에 따름)',
+        '④ [과목 3: 보행 중 앉아 (Sitz aus der Bewegung)] 기본자세 출발 → 직선 상보 10~15보 진행 중 멈추지 않고(또는 규정 정지 후) “앉아” 명령 → 개는 즉시 착석 유지 → 핸들러 15보 전진 후 뒤돌아 개를 마주 보고 대기 → 심사위원 지시에 따라 개 우측으로 돌아 기본자세 복귀',
+        '⑤ [과목 4: 보행 중 엎드려 및 초호 (Ablegen in Verbindung mit Herankommen)] 직선 상보 10~15보 후 “엎드려” 명령 → 개는 즉시 엎드려 유지 → 핸들러 30보 전진 후 뒤돌아 정면 대기 → 심사위원 신호에 따라 초호(“와”) 호출 → 개가 핸들러 정면에 바르게 착석 후 명령에 따라 왼쪽 기본자세 복귀',
+        '⑥ [과목 5: 방해 자극 속 장시간 엎드려 대기 (Ablegen unter Ablenkung)] 지정 장소에 개를 엎드려·기다려 시킨 뒤 리드줄을 풀고 핸들러는 약 30보 떨어진 위치(시야 내)에서 등을 돌리고 대기 (다른 수험견이 1~4과목을 마칠 때까지 약 8~10분간 자세 유지)'
+      ]
+    },
+    {
+      label:'2부: 도심·교통 사회성 (Part B)',
+      summary:'점수제 대신 합격/불합격 판정 (1부 42점 이상 통과견에 한해 야외 공공장소 동선 진행)',
+      route:[
+        '① [보행자 및 군중 교차 동선] 리드줄을 느슨하게 착용하고 보행자가 왕래하는 인도·광장을 상보로 보행하며 타인과 근접 교차 시 공격성·공포 없이 통과',
+        '② [자전거·조깅·차량 자극 구간] 뒤에서 접근하거나 마주 오는 자전거(벨 소리 포함), 달리는 사람, 경적을 울리는 차량 옆을 안정적으로 보행',
+        '③ [타견 교차 및 단시간 묶어 대기] 다른 반려견과 좁은 통로에서 교차 보행 → 이후 지정 기둥/울타리에 리드줄을 묶어 개를 혼자 둔 채 핸들러가 시야 밖(건물 뒤 등)으로 약 2분간 이탈 (다른 개가 5m 내외로 지나갈 때도 짖거나 줄을 당기지 않고 차분히 대기)'
+      ]
+    }
+  ],
+  steps:[
+    '1부 표준 보행 도식(50보 직선 → 180° 턴 → 상보·속보·완보 → 우회전 2회 → 180° 턴 → 정지 → 좌회전 → 8자 군중)을 콘으로 표시해 몸에 익힙니다.',
+    '보행 중 앉아(15보 이격)와 보행 중 엎드려(30보 이격 후 초호)를 분리해 반복 연습합니다.',
+    '장시간 엎드려 대기(약 8~10분)는 1분 → 3분 → 5분 → 10분 순으로 다른 개가 움직이는 환경에서 점진적으로 늘립니다.',
+    '2부 도심 동선은 자극 거리를 충분히 확보한 상태에서 자전거·행인·타견 교차를 차분히 통과하도록 사회화합니다.'
+  ],
+  success:'1부 60점 만점 중 42점 이상을 획득하고, 2부 야외 사회성 테스트 전 구간에서 침착함과 통제력을 입증합니다.',
+  caution:'FCI/KKF/KKC 규정에 따라 응시견 최소 연령(만 15개월 이상) 및 사전 기질·칩 확인이 요구됩니다. 상세 보행 보폭(40~50보)은 개최 협회 최신 규정집을 확인하세요.'
+},
+{
+  id:'ob',name:'오비디언스 (OB 급수별)',de:'FCI / Kennel Obedience (Beginner · 1 · 2 · 3)',cat:'스포츠 훈련',lv:'중급',level:'비기너 ~ 3급',time:'10~20분',gear:'콘(표식)·사각 박스(3×3m)·목재/금속 덤벨·허들·후각 나무막대',
+  goal:'FCI 및 국내 애견협회 오비디언스(OB) 규정에 따른 비기너(Beginner)부터 1·2·3급까지의 급수별 보행법과 정밀 동선을 숙달합니다.',
+  pacing: true,
+  grades:[
+    {
+      label:'비기너 (Beginner)',
+      summary:'오비디언스 입문 단계 — 기초 사회성, 리드/오프리드 기본 보행, 10×10m 박스 기초',
+      route:[
+        '① [과목 1: 사회성 및 구강·체형 검사] 심사위원 접근 시 차분한 태도 유지 및 칩/치아 확인',
+        '② [과목 2: 단체 앉아·기다려 (1분)] 다른 수험견들과 3m 간격 정렬 후 리드 착용(또는 해제) 상태로 1분간 앉아 유지',
+        '③ [과목 3: 줄 매고 각측 보행] 상보·속보·완보 및 좌·우회전, 180° 턴, 정지 자동 앉아 (모두 리드 착용)',
+        '④ [과목 4: 보행 중 엎드려 또는 서기] 상보 보행 중 지시 지점에서 자세 고정 후 핸들러 10m 전진 및 복귀',
+        '⑤ [과목 5: 원거리 초호 (약 15~20m)] 개를 앉아/엎드려 고정 후 15~20m 이동 → 호출(리콜) 후 정면 착석 및 기본자세 복귀',
+        '⑥ [과목 6: 사각 박스(Box) 보내기 기초] 출발선에서 10m 전방 3×3m 콘 박스 안으로 개를 보내 정지(엎드려) 시키기',
+        '⑦ [과목 7: 목재 덤벨 물고 오기 & 허들 넘기] 핸들러가 던진 목재 덤벨 회수 및 낮은 장애물 왕복/단방향 비월'
+      ]
+    },
+    {
+      label:'오비디언스 1급 (Class 1)',
+      summary:'전 과목 오프리드(줄 풀고) 전환 — 보행 중 서기·앉아·엎드려 중 2종, 20m 박스, 덤벨·허들',
+      route:[
+        '① [과목 1: 단체 앉아·기다려 (1분)] 전 견 오프리드(줄 풀고) 상태로 3m 간격 정렬 후 1분 유지',
+        '② [과목 2: 오프리드 각측 보행] 줄 없이 상보·속보·완보 전환, 좌·우회전(90°), 180° 반환, 2~3보 전진/후진 스텝 정렬',
+        '③ [과목 3: 보행 중 서기 또는 앉아] 상보 보행 중 멈추지 않고 명령으로 자세 고정 → 핸들러 10m 전진 후 돌아와 개 우측 돌아 기본자세 복귀',
+        '④ [과목 4: 원거리 초호 (약 20~25m)] 엎드려 고정 후 20~25m 이동 → 한 번의 호출로 빠르게 복귀 및 기본자세 착석',
+        '⑤ [과목 5: 보행 중 엎드려 및 초호] 상보 진행 중 엎드려 고정 → 핸들러 전방 이동 후 회전 → 초호',
+        '⑥ [과목 6: 사각 박스(Box) 보내기 (15m)] 출발선에서 15m 전방 3×3m 박스 중앙으로 직선 파견 → 박스 내 엎드려 명령 → 핸들러가 개 옆으로 이동해 기본자세 복귀',
+        '⑦ [과목 7: 목재 덤벨 회수 & 허들 비월] 10m 전방 투척 덤벨 물어와 정면 착석 후 전달 / 허들 뛰어넘어 반대편 정지 또는 왕복'
+      ]
+    },
+    {
+      label:'오비디언스 2급 (Class 2)',
+      summary:'고난도 동선 추가 — 초호 중 중간 정지(1회), 금속 덤벨, 6개 후각 선별, 10m 원거리 자세 전환',
+      route:[
+        '① [과목 1: 단체 엎드려·기다려 (2분, 핸들러 은폐)] 개를 엎드려 고정 후 핸들러가 시야 밖(가림막 뒤)으로 이동해 2분간 대기',
+        '② [과목 2: 정밀 오프리드 각측 보행] 상보·속보·완보, 제자리 좌·우향우, 2~3보 전진/후진, 90°/180° 회전 및 정지 정확도 평가',
+        '③ [과목 3: 보행 중 서기·앉아·엎드려 (2가지 복합)] 한 보행 코스 내에서 두 가지 자세 전환을 연속 수행',
+        '④ [과목 4: 중간 정지 포함 초호 (25~30m)] 호출 후 달려오는 개에게 중간 지점에서 “서” 또는 “엎드려” 정지 명령 1회 → 재호출로 복귀',
+        '⑤ [과목 5: 원(Circle) 우회 후 박스(Box) 보내기] 출발점에서 전방 콘(원)을 돌아 방향을 꺾은 뒤 3×3m 박스 안으로 파견·엎드려',
+        '⑥ [과목 6: 금속 덤벨 회수 & 후각 선별(6개)] 금속 덤벨 물고 오기 / 6개 나무막대 중 핸들러 냄새가 묻은 1개만 선별해 회수',
+        '⑦ [과목 7: 원거리 자세 전환 (10m)] 10m 거리에서 핸들러의 수신호/구두 명령으로 앉아·엎드려·서기 4회 전환 (기준선 이탈 금지)'
+      ]
+    },
+    {
+      label:'오비디언스 3급 (Class 3 - 국제급)',
+      summary:'최고 난도 정밀 복종 — 2단 정지 초호, 방향 지시 덤벨(3개 중 택1), 15m 원거리 6회 자세 전환',
+      route:[
+        '① [과목 1: 단체 앉아·기다려 (2분, 은폐) & 엎드려(1분)] 시야 차단 상태에서 2분간 앉아 자세 유지',
+        '② [과목 2: 최고난도 오프리드 각측 보행] 상보·속보·완보, 빠른 방향 전환, 연속 전진/후진 스텝에서 1cm 오차 없는 밀착 보행',
+        '③ [과목 3: 보행 중 서기·앉아·엎드려 3종 완수] 상보·속보 중 3가지 자세를 모두 멈춤 없이 지시 및 복귀',
+        '④ [과목 4: 2단 정지 초호 (30~35m)] 호출 후 달려오는 도중 “서” 정지 → 다시 부르다 “엎드려” 정지 → 최종 호출 복귀',
+        '⑤ [과목 5: 복합 동선 파견(원 → 박스) & 3방향 지정 덤벨 회수] 3개 덤벨(좌·중·우) 배치 후 스튜어드가 지목한 방향의 덤벨만 정확히 회수',
+        '⑥ [과목 6: 후각 선별(6~8개) & 허들 너머 금속 덤벨 회수] 허들을 넘어 덤벨을 물고 다시 허들을 넘어 복귀',
+        '⑦ [과목 7: 15m 원거리 자세 전환 (6회)] 15m 거리에서 앉아·엎드려·서기 6회 연속 변환 (전진 이탈 허용치 엄격 제한)'
+      ]
+    }
+  ],
+  steps:[
+    '비기너는 리드 착용 보행과 10m 박스 보내기·기본 초호의 정확성을 완성합니다.',
+    '1급부터 모든 과목이 오프리드(줄 풀고)로 진행되므로 보행 중 정지 자세 시 핸들러가 멈칫거리지 않고 자연스럽게 걸어 나가는 연습을 합니다.',
+    '2·3급에서는 달려오는 개를 중간에 세우는 브레이크(서/엎드려)와 10~15m 원거리 자세 전환 시 앞발이 기준선을 넘지 않도록 뒷발 축 자세 전환을 훈련합니다.',
+    '후각 선별과 방향 지정 덤벨은 낮은 자극의 실내에서 2개 → 4개 → 6개 순으로 난도를 높입니다.'
+  ],
+  success:'각 급수 규정 과목의 총점 대비 합격 기준(통상 70% 이상, FCI 기준 우수 등급)을 충족하며 전 코스를 절도 있게 완주합니다.',
+  caution:'FCI 오비디언스 규정은 주기적으로 개정되며 한국애견연맹(KKF)과 한국애견협회(KKC)의 급수별 세부 거리·덤벨 재질 기준에 차이가 있을 수 있으므로 출전 전 공식 요강을 확인하세요.'
+},
+{
+  id:'cd',name:'컴패니언 도그 (CD1 · CD2 · CD3)',de:'Companion Dog Training (KKC / KKF 표준)',cat:'스포츠 훈련',lv:'중급',level:'CD1 ~ CD3 (급수별)',time:'10~15분',gear:'리드줄·훈련 표식(콘)·목재 덤벨·장애물·후각 선별기',
+  goal:'국내 애견협회(KKC·KKF) 반려견지도사 실기 및 훈련경기대회의 핵심인 CD1(3급), CD2(2급), CD3(1급) 급수별 표준 동선과 보행법을 익힙니다.',
+  pacing: true,
+  grades:[
+    {
+      label:'CD1 (초급 / 3급 지도사 기준)',
+      summary:'전 과목 리드 착용 보행 + 오프리드 초호 — 기본 보행법(상보·속보·완보)과 3대 자세 정지',
+      route:[
+        '① [입장 및 기본자세] 심사위원 정면 인사 → 출발선에 훈련사 왼편 앉아 정렬 (리드줄은 왼손 파지)',
+        '② [과목 1: 줄 매고 따라 (각측행진)] 출발선에서 직선 상보(보통 걸음) 30~50보 전진 → 시계 반대 방향 180° 뒤로 돌아 복귀 → 뜀걸음(속보) 전환 → 느린 걸음(완보) 전환 → 상보 복귀 및 좌·우회전 후 정지(자동 앉아)',
+        '③ [과목 2: 보행 중 앉아] 상보 보행 중 “앉아” 구령과 동시에 훈련사 정지 → 개는 즉시 왼편에 착석 유지 (약 3~5초 대기 후 출발)',
+        '④ [과목 3: 보행 중 엎드려] 상보 보행 중 “엎드려” 구령과 동시에 훈련사 정지 → 개는 즉시 엎드려 자세 유지',
+        '⑤ [과목 4: 보행 중 서] 상보 보행 중 “서” 구령과 동시에 훈련사 정지 → 개는 앉거나 엎드리지 않고 선 자세 그대로 정지 유지',
+        '⑥ [과목 5: 초호 (와)] 출발선에서 리드줄 해제 후 “앉아·기다려” 명령 → 훈련사 전방 약 20보 전진 후 뒤돌아 개를 마주 봄 → 심사위원 지시에 따라 “와” 호출 → 개가 훈련사 정면에 바르게 착석 → “이리(각측)” 명령으로 왼쪽 기본자세 복귀'
+      ]
+    },
+    {
+      label:'CD2 (중급 / 2급 지도사 기준)',
+      summary:'오프리드 각측행진 추가 + 평지 물건 물어오기 + 장애물 뛰어넘기 + 20~30보 초호',
+      route:[
+        '① [과목 1: 줄 매고 따라] CD1과 동일한 직선 30~50보, 상보·속보·완보 전환, 좌·우회전, 180° 반환 및 정지',
+        '② [과목 2: 줄 풀고 따라 (오프리드 각측행진)] 리드줄을 완전히 풀고 위 ①번과 동일한 직선·속도 전환(상보·속보·완보)·방향 전환 동선을 줄 없이 수행',
+        '③ [과목 3: 보행 중 앉아·엎드려·서 (오프리드)] 줄을 푼 상태로 보행 중 명령에 따라 앉아·엎드려·서 자세를 각각 정확히 고정',
+        '④ [과목 4: 평지 물건 물어오기 (회수)] 기본자세에서 전방 10m 내외로 덤벨(목재) 투척 → “물어와” 명령으로 개가 덤벨을 물어와 훈련사 정면에 앉아 유지 → “놔” 명령으로 전달 후 왼쪽 기본자세 복귀',
+        '⑤ [과목 5: 장애물 뛰어넘기 (비월)] 장애물(체고 비례 높이) 앞 3~4m 정렬 → “뛰어” 명령으로 장애물을 넘어 반대편에서 정지(또는 왕복 뛰어넘어 기본자세 복귀)',
+        '⑥ [과목 6: 초호 및 장시간 대기] 오프리드 앉아·기다려 후 20~30보 전진 및 호출 / 지정 위치 엎드려·기다려 유지'
+      ]
+    },
+    {
+      label:'CD3 (상급 / 1급 지도사 기준)',
+      summary:'전 과목 오프리드 고난도 — 구보 중 자세 전환, 장애물 왕복 물건 회수, 원거리 파견(전진), 후각 선별',
+      route:[
+        '① [과목 1: 오프리드 정밀 각측행진] 줄 없이 상보·속보·완보, 제자리 좌·우향우, 8자 선회 및 급정지 시 오차 없는 밀착 보행',
+        '② [과목 2: 보행(구보) 중 자세 전환 및 이탈 정지] 훈련사가 걸음을 멈추지 않고 계속 전진하는 상태에서 “앉아”·“엎드려”·“서” 명령으로 개만 제자리에 정지시킨 뒤 15~20보 이동 후 복귀',
+        '③ [과목 3: 장애물 왕복 물건 물어오기] 장애물 너머로 덤벨 투척 → 개가 장애물을 넘어 덤벨을 문 뒤 다시 장애물을 뛰어넘어 돌아와 정면 착석 및 전달',
+        '④ [과목 4: 원거리 파견 (전진 및 엎드려)] 기본자세에서 전방 20~30m 지점을 향해 “가(전진)” 명령으로 직선 파견 → 목표 지점 도달 시 “엎드려” 명령으로 원격 정지 → 훈련사 접근 후 기본자세 복귀',
+        '⑤ [과목 5: 후각 선별 또는 방향 지정 회수] 여러 개의 냄새 막대(포목) 중 훈련사 체취가 묻은 것만 선별해 회수 (협회별 세부 과목 기준 적용)',
+        '⑥ [과목 6: 은폐 장시간 대기] 훈련사가 시야 밖으로 사라진 상태에서 약 3~5분간 엎드려 자세 흔들림 없이 유지'
+      ]
+    }
+  ],
+  steps:[
+    'CD1은 리드줄을 왼손에 자연스럽게 쥐고 상보(보통 걸음) → 속보(뜀걸음) → 완보(느린 걸음) 전환 시 손으로 줄을 당기지 않고 걷는 것이 핵심입니다.',
+    '보행 중 앉아·엎드려·서 훈련 시 구령과 동시에 훈련사의 발이 정확히 멈추는지(CD1 기준) 또는 걸어가며 세우는지(CD3 기준) 급수별 규정을 구분해 연습합니다.',
+    'CD2의 물건 물어오기와 장애물 비월은 덤벨을 씹지 않고 정면에서 침착하게 물고 기다리는 교정 훈련을 먼저 완성합니다.',
+    'CD3의 전진 파견은 전방 표식(콘/타깃)을 활용해 직선 주행력을 키운 뒤 원거리 엎드려 정지를 연결합니다.'
+  ],
+  success:'각 급수(CD1·CD2·CD3)의 심사장 동선을 감점(줄 당김, 이탈, 재명령, 자세 불량) 없이 안정적으로 완주합니다.',
+  caution:'한국애견협회(KKC)와 한국애견연맹(KKF)의 경기/검정 요강에 따라 CD1·CD2·CD3의 세부 보폭(20보~50보), 장애물 높이, 후각 선별 포함 여부가 일부 다를 수 있으므로 응시 단체의 최신 규정집을 확인하세요.'
+},
+{
+  id:'cert_gov_2',name:'반려견행동지도사 2급 (국가자격)',de:'National Certified Dog Behavior Instructor Lv.2',cat:'자격증 훈련',lv:'중급',level:'국가전문자격',time:'15~20분',gear:'일반 리드줄(1.5~2m)·배변봉투·훈련 표식·기록지',
+  goal:'농림축산식품부 주관 국가전문자격 반려견행동지도사 2급의 1차 필기 이론과 2차 실기 평가 동선(기본 핸들링·사회화·행동 교정 기초)을 준비합니다.',
+  pacing: true,
+  grades:[
+    {
+      label:'1차 필기 과목 (4과목)',
+      summary:'객관식 필기시험 — 과목당 40점 이상, 전 과목 평균 60점 이상 합격',
+      route:[
+        '① [제1과목: 반려견 행동학] 개의 진화·감각기관·학습이론(고전적/조작적 조건형성)·카밍 시그널·발달 단계별 사회화',
+        '② [제2과목: 반려견 사양·영양·위생] 견종별 특성·생애주기별 영양 관리·사육 환경 위생 및 그루밍 기초',
+        '③ [제3과목: 반려견 질병 및 응급처치] 주요 전염병·내외과 질환 기초·바이탈 체크·심폐소생술 및 현장 응급처치',
+        '④ [제4과목: 동물보호법 및 반려견 관련 법령] 동물보호법·맹견 관리 및 안전조치 의무·동물등록제·관련 행정규칙'
+      ]
+    },
+    {
+      label:'2차 실기 평가 동선',
+      summary:'작업형 실기시험 — 기본 핸들링, 일상 자극 둔감화, 기초 문제행동 지도 시연',
+      route:[
+        '① [실기 입장 및 안전 점검] 평가장 입장 → 목줄·리드줄 착용 상태 및 안전 점검 후 심사위원 앞 기본자세 정렬',
+        '② [기본 핸들링 & 리드 보행 동선] 지정 코스 리드 보행(상보·속보·완보 및 좌우 회전) → 정지 시 앉아·엎드려·기다려(거리 이격 후 복귀)',
+        '③ [일상 자극 둔감화 코스] 보행자·유모차·우산·낯선 소리·타견 교차 구역을 안전한 리드 핸들링으로 차분히 통과',
+        '④ [문제행동 예방 및 보호자 안내] 짖음·줄당김·분리불안 등 기초 케이스에 대한 긍정강화 기반 행동 수정 시연 및 보호자 설명'
+      ]
+    }
+  ],
+  steps:[
+    '[1차 필기 대비] 반려견 행동학, 사양·영양·위생, 질병·응급처치, 동물보호법령 4과목의 핵심 개념과 기출문제를 학습합니다.',
+    '[2차 실기 - 핸들링] 강압적인 제어가 아닌 보상과 명확한 신호를 활용해 리드 보행 및 기본 복종 과제를 안정적으로 수행합니다.',
+    '[2차 실기 - 자극 대응] 낯선 환경이나 자극 앞에서도 개의 스트레스 신호(카밍 시그널)를 읽고 안전거리를 조절하는 능력을 기릅니다.',
+    '[보호자 교육 시연] 평가관(보호자 역할)에게 훈련 원리와 가정 내 관리 방법을 이해하기 쉽게 설명하는 연습을 병행합니다.'
+  ],
+  success:'필기 4과목 합격 기준을 충족하고, 실기 평가 동선에서 개와 핸들러 모두 안정적이고 윤리적인 핸들링을 수행합니다.',
+  caution:'반려견행동지도사 국가자격의 응시자격·시험일정·실기 세부 채점표는 매년 한국산업인력공단(Q-Net) 및 농림축산식품부 공식 공고를 반드시 확인하세요.'
+},
+{
+  id:'cert_gov_1',name:'반려견행동지도사 1급 (국가자격)',de:'National Certified Dog Behavior Instructor Lv.1',cat:'자격증 훈련',lv:'고급',level:'국가전문자격(심화)',time:'20~30분',gear:'전문 핸들링 장비·행동 평가 체크리스트·시나리오 기록지',
+  goal:'반려견행동지도사 1급 국가자격의 심화 필기 이론과 고난도 문제행동 분석·행동수정 프로그램 설계 및 실기 평가를 준비합니다.',
+  grades:[
+    {
+      label:'1차 필기 심화',
+      summary:'2급 취득 후 실무 경력 요건 충족자 응시 — 심화 행동수정학 및 프로그램 설계',
+      route:[
+        '① [심화 반려견 행동학] 신경내분비계와 정서 반응, 공격성·공포·강박 행동의 병리학적·행동학적 분석',
+        '② [이상행동 및 행동수정학] 체계적 둔감화(DS), 역조건형성(CC), 차별강화(DRA/DRI/DRO) 프로토콜 설계',
+        '③ [전문 교육·훈련 프로그램 설계] 특수목적견·매개활동견·고난도 문제견 맞춤형 커리큘럼 및 평가 지표 수립',
+        '④ [관련 법규 및 동물복지 심화] 맹견 기질평가 제도, 동물복지 윤리 기준, 안전사고 예방 및 분쟁 사례'
+      ]
+    },
+    {
+      label:'2차 실기 및 구술 동선',
+      summary:'고난도 행동 진단, 오프리드/원거리 통제, 역조건형성 실기 시연 및 전문가 구술 평가',
+      route:[
+        '① [행동 진단 및 위험도 평가] 대상견의 기질·공격성·공포 반응 관찰 → 환경 요인 및 유발 자극(Trigger) 분석 보고',
+        '② [심화 핸들링 & 원거리 통제] 고자극 환경에서의 정밀 힐워크, 즉각적인 호출(비상 리콜), 원거리 자세 전환 및 자제력 테스트',
+        '③ [문제행동 수정 시연 동선] 자원 보호·반응성(타견/타인 짖음)·공포 반응 등에 대한 체계적 둔감화 및 역조건형성(DS/CC) 단계별 시연',
+        '④ [종합 솔루션 설계 및 구술 평가] 장기 행동수정 커리큘럼 제시, 안전 관리 프로토콜(입마개 적응 등) 및 보호자 코칭 피드백'
+      ]
+    }
+  ],
+  steps:[
+    '[1차 필기 심화] 심화 행동학, 이상행동 및 행동수정학, 프로그램 설계, 관련 법규 및 동물복지 심화를 학습합니다.',
+    '[행동 평가 역량] 문제행동의 기능(공포·좌절·자원방어·학습된 행동)을 정확히 감별하고 안전사고 예방 수칙을 먼저 수립합니다.',
+    '[역조건형성 및 둔감화] 개의 역치(Threshold)를 넘지 않는 거리에서 자극에 대한 정서적 반응을 긍정적으로 전환하는 실기 절차를 숙달합니다.',
+    '[코칭 및 사례 발표] 보호자의 생활 환경에 맞춘 현실적인 훈련 계획서를 작성하고 구술 질의응답에 대비합니다.'
+  ],
+  success:'복합 문제행동의 원인을 과학적·윤리적으로 진단하고, 안전한 실기 시연과 체계적인 행동수정 프로그램을 제시합니다.',
+  caution:'1급 응시에는 2급 취득 후 실무 경력 등 법정 응시자격 요건이 요구됩니다. 한국산업인력공단(Q-Net) 공식 시행계획 공고를 반드시 확인하세요.'
+},
+{
+  id:'cert_assoc',name:'반려견지도사 (애견협회 민간자격)',de:'KKC / KKF Dog Trainer Certification',cat:'자격증 훈련',lv:'중급',level:'3급 · 2급 · 1급 · 사범',time:'10~15분',gear:'훈련용 리드줄·규정 목줄·목재 덤벨·장애물',
+  goal:'한국애견협회(KKC), 한국애견연맹(KKF) 등 주요 애견단체의 반려견지도사(훈련사/행동교정사) 급수별 필기 및 CD 기반 실기 동선을 준비합니다.',
+  pacing: true,
+  grades:[
+    {
+      label:'3급 반려견지도사 (실기: CD1 기준)',
+      summary:'입문 등급 — 필기(견학일반·훈련이론) + 실기(CD1 리드 복종 코스와 초호)',
+      route:[
+        '① [심사장 정렬] 출발선에서 핸들러 왼편 기본자세(앉아) 정렬 및 심사위원 신고',
+        '② [줄 매고 각측행진] 직선 상보(30~50보) → 180° 반환 → 속보(뜀걸음) → 완보(느린 걸음) → 상보 복귀 및 회전·정지',
+        '③ [보행 중 정지 자세] 보행 중 “앉아”, “엎드려”, “서” 명령과 동시에 핸들러 정지 및 자세 유지 확인',
+        '④ [초호(와)] 리드줄 해제 후 앉아·기다려 → 20보 전진 후 회전 → “와” 호출 및 정면 착석 후 기본자세 복귀'
+      ]
+    },
+    {
+      label:'2급 반려견지도사 (실기: CD2 / BH 기준)',
+      summary:'중급 등급 — 필기 심화 + 실기(CD2 오프리드 복종·물건 회수·장애물 비월 또는 BH)',
+      route:[
+        '① [리드 및 오프리드 각측행진] 줄 매고 보행에 이어 리드줄을 완전히 푼 오프리드 상태에서 직선·속보·완보·회전 완수',
+        '② [오프리드 보행 중 자세] 줄 없이 보행 중 앉아·엎드려·서 수행',
+        '③ [평지 물건 물어오기 & 장애물 비월] 덤벨 투척 후 회수 전달 및 장애물 뛰어넘기 통과',
+        '④ [초호 및 장시간 대기] 20~30보 거리 초호 및 다른 개와 함께(또는 단독) 엎드려·기다려 유지'
+      ]
+    },
+    {
+      label:'1급 반려견지도사 (실기: CD3 / IGP 기준)',
+      summary:'상급 등급 — 전 과목 오프리드 고난도 복종(구보 중 이탈 정지, 장애물 왕복 회수, 전진 파견)',
+      route:[
+        '① [고난도 오프리드 각측행진] 정밀 보행, 8자 선회, 연속 방향 전환',
+        '② [이탈 정지 & 장애물 왕복 회수] 핸들러가 멈추지 않고 전진하는 중 앉아·엎드려·서 정지 / 장애물 너머 덤벨 왕복 회수',
+        '③ [원거리 전진 파견 & 후각 선별] 20~30m 직선 전진 후 원격 엎드려 정지 및 후각 선별(협회 규정에 따름)',
+        '④ [은폐 장시간 대기 및 구술/지도 시연] 핸들러 은폐 상태 엎드려 대기 및 훈련 지도 시연'
+      ]
+    }
+  ],
+  steps:[
+    '응시하려는 협회(한국애견협회 KKC, 한국애견연맹 KKF 등)의 등급별(3급·2급·1급·훈련사범) 승급 기간과 응시 요건을 확인합니다.',
+    '필기 과목(견학 일반, 훈련 이론, 견종 표준, 번식·질병 기초 등)을 학습합니다.',
+    '3급은 CD1, 2급은 CD2(또는 BH), 1급은 CD3(또는 IGP 복종) 규정에 맞춰 각측행진 보폭과 정지 자세를 반복 연습합니다.',
+    '심사장 내에서는 구령의 명확성, 핸들러의 바른 자세, 불필요한 신체 접촉이나 중복 명령 감점 방지 요소를 점검합니다.'
+  ],
+  success:'협회 심사 기준(통상 필기·실기 각 60~80점 이상, 등급별 차등)에 부합하는 절도 있는 복종 동작으로 실기 코스를 완주합니다.',
+  caution:'협회별로 허용되는 목줄 종류(체인초크, 일반 목줄 등), 덤벨 규격, 합격 점수 기준(3급 60점·2급 70점·1급 80점 등)이 다르므로 반드시 해당 협회 최신 검정 요강을 확인하세요.'
+},
+{
+  id:'igp_tracking',name:'IGP 추적',de:'Fährtenarbeit',cat:'작업견 훈련',lv:'고급',level:'IGP 1 ~ 3급',time:'10~20분',gear:'추적 하네스·10m 추적 리드줄·물품(가죽/목재/직물)',
+  goal:'냄새 흔적을 차분하고 지속적으로 따라가며 정해진 지점의 물품을 표시하는 IGP 추적 분야의 기초와 코스를 익힙니다.',
+  steps:[
+    '개가 편안하게 냄새를 탐색할 수 있는 조용한 흙/잔디 구역에서 시작합니다.',
+    '출발 패드(Start pad)에서 충분히 냄새를 맡게 한 뒤 짧은 직선 흔적부터 코를 대고 추적하도록 강화합니다.',
+    '개가 안정적으로 탐색하면 흔적 길이(IGP1 300보 → IGP2 400보 → IGP3 600보)와 직각 코너(90°), 경과 시간을 단계별로 높입니다.',
+    '물품(2~3개) 발견 시 엎드려(또는 앉아/서기)로 차분히 표시하는 행동을 별도 과제로 완성해 연결합니다.'
+  ],
+  success:'개가 서두르지 않고 깊은 코로 흔적을 정확히 추적하며 코너 이탈 없이 물품을 일관되게 표시합니다.',
+  caution:'개별 단계와 시험 기준은 최신 FCI/IGP 규정 및 전문 지도자 지침을 따르세요. 과도한 반복이나 강압적인 리드 조작은 피합니다.'
+},
+{
+  id:'igp_obedience',name:'IGP 복종',de:'Unterordnung (IGP 1 · 2 · 3)',cat:'작업견 훈련',lv:'고급',level:'IGP 1 ~ 3급',time:'10~15분',gear:'덤벨(650g·1kg·2kg)·1m 허들·1.8m A프레임·총포(총성 테스트)',
+  goal:'IGP 복종 분야의 집중, 오프리드 각측 보행, 총성 테스트, 보행/구보 중 자세 전환, 덤벨 회수(평지·허들·A프레임), 전진 파견 동선을 익힙니다.',
+  pacing: true,
+  steps:[
+    '집중과 보상 위치를 명확히 하여 오프리드 각측 보행(50보 직선·180° 반환·속보·완보·군중 통과·총성 2회 반응 테스트)을 완성합니다.',
+    '보행(상보/구보) 중 앉아·엎드려·서기(급수별 상이) 및 전방 초호 동작을 정확하게 분리 훈련합니다.',
+    '평지 덤벨 회수(650g), 1m 허들 왕복 회수, 1.8m A프레임(경사벽) 왕복 회수를 안전한 무게부터 점진적으로 익힙니다.',
+    '전방 30~40보 직선 전진(Voraus) 및 원격 엎드려 정지와 10분간 장시간 엎드려 대기를 루틴으로 연결합니다.'
+  ],
+  success:'규정 과제를 정확하고 활기차며 자신감 있게 수행하고, 총성 등 강한 자극에도 흔들림 없이 핸들러와 협력합니다.',
+  caution:'IGP 복종 과제와 덤벨 무게·장애물 높이는 최신 IGP 규정에 따라 확인하세요. 성장기 개에게 무리한 점프·중량물·반복 운동을 시키지 마세요.'
+},
+{
+  id:'igp_protection',name:'IGP 보호 작업 개요',de:'Schutzdienst',cat:'작업견 훈련',lv:'고급',level:'전문 지도 필요',time:'전문가와 개별 설정',gear:'공인 훈련장·전문 장비·자격 있는 헬퍼·지도자',
+  goal:'IGP의 보호 작업 분야가 평가하는 통제력, 자신감, 명확한 해제(Aus) 신호 반응과 핸들러 협력의 목적을 이해합니다.',
+  steps:[
+    '먼저 IGP 규정과 보호 작업의 복지·안전 기준(사회성 테스트 BH 통과 필수)을 학습합니다.',
+    '기초 복종, 충동 조절, 안정적인 해제 신호와 핸들러 협력을 별도로 강화합니다.',
+    '보호 작업의 실제 훈련은 자격과 경험을 갖춘 전문 지도자와 공인 헬퍼가 개의 성향과 준비도를 평가한 뒤 계획합니다.',
+    '훈련 전후 스트레스·피로·회복 상태를 기록하고 필요하면 즉시 중단합니다.'
+  ],
+  success:'개와 사람의 안전 및 복지가 확보된 전문 환경에서 규정에 맞는 통제력과 협력이 평가됩니다.',
+  caution:'이 항목은 개요 교육용입니다. 물기·공격 유도·사람을 대상으로 한 보호 행동의 실행 절차는 앱에서 자가학습 콘텐츠로 제공하지 않습니다. 실제 훈련은 공인된 전문 지도자 감독 아래에서만 진행하세요.'
+}
+];
+
+const TERMS={'앉아':'Sitz','엎드려':'Platz','기다려':'Bleib','서기':'Steh','서':'Steh','힐워크':'Fuß','각측행진':'Fuß','리콜':'Hier','초호':'Hier','터치':'Touch','끝':'Frei'};
+const TERM_RE=new RegExp('“끝”|'+Object.keys(TERMS).filter(k=>k!=='끝').join('|'),'g');
+function T(s){return String(s).replace(TERM_RE,m=>m==='“끝”'?'“<ruby>끝<rt>'+TERMS['끝']+'</rt></ruby>”':'<ruby>'+m+'<rt>'+TERMS[m]+'</rt></ruby>')}
+function deOf(name){const l=lessons.find(z=>z.name===name);return l&&l.de?l.de:''}
+let logs=JSON.parse(localStorage.getItem('k9logs')||'[]');
+let dog=JSON.parse(localStorage.getItem('k9dog')||'{"name":"","breed":"","age":"","goal":"OB · BH · CD 동선 완성"}');
+let current='home', selected=null, selectedGrade=0, filter='전체', lvf='전체';
+const $=s=>document.querySelector(s);
+
+function save(){localStorage.setItem('k9logs',JSON.stringify(logs));localStorage.setItem('k9dog',JSON.stringify(dog))}
+function toggleTheme(){document.body.dataset.theme=document.body.dataset.theme==='dark'?'light':'dark';$('#themeBtn').textContent=document.body.dataset.theme==='dark'?'☀️':'🌙';localStorage.setItem('k9theme',document.body.dataset.theme)}
+if(localStorage.getItem('k9theme')){document.body.dataset.theme=localStorage.getItem('k9theme');$('#themeBtn').textContent=document.body.dataset.theme==='dark'?'☀️':'🌙'}
+function go(tab){current=tab;selected=null;selectedGrade=0;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render();window.scrollTo(0,0)}
+function openLesson(id){selected=id;selectedGrade=0;render();window.scrollTo(0,0)}
+function selectGrade(idx){selectedGrade=idx;render()}
+function showInstallHelp(){
+  alert('📲 스마트폰 앱으로 설치하는 방법\n\n1. 이 HTML 파일을 무료 호스팅(GitHub Pages, Netlify, Vercel)에 업로드해 웹 주소를 만듭니다.\n2. 스마트폰(Safari 또는 Chrome)에서 해당 주소에 접속합니다.\n3. 공유/메뉴 버튼 → [홈 화면에 추가]를 누르면 일반 앱처럼 실행됩니다.');
+}
+
+function render(){
+  const v=$('#view');
+  if(selected){v.innerHTML=lessonDetail(lessons.find(x=>x.id===selected));return}
+  if(current==='home')v.innerHTML=home();
+  if(current==='library')v.innerHTML=library();
+  if(current==='logs')v.innerHTML=logPage();
+  if(current==='dog')v.innerHTML=dogPage();
+}
+
+function home(){
+  return `<section class="hero">
+    <div class="eyebrow">더 똑똑하게 · 더 안전하게</div>
+    <h1>오늘도 한 단계,<br>더 나은 핸들러로.</h1>
+    <p>기초 복종부터 BH·OB·CD 급수별 동선과 보행법, 국가자격·애견협회 지도사 대비까지 체계적으로 학습하세요.</p>
+    <button class="primary" onclick="go('library')">훈련사전 둘러보기 →<span class="de" style="color:#e3dcff;font-weight:600">Trainingslexikon</span></button>
+  </section>
+  <div class="sectionhead"><h2>훈련 분야</h2><span class="muted">복종 · 스포츠 · 자격증 · 작업견</span></div>
+  <div class="grid">
+    <button class="tile" onclick="go('library');setFilter('기초 복종')"><span class="emoji">🎯</span><strong>기초 복종</strong><small>기본 행동과 핸들링</small></button>
+    <button class="tile" onclick="go('library');setFilter('스포츠 훈련')"><span class="emoji">🏅</span><strong>스포츠 훈련</strong><small>BH · OB · CD 급수별 동선</small></button>
+    <button class="tile" onclick="go('library');setFilter('자격증 훈련')"><span class="emoji">📜</span><strong>자격증 훈련</strong><small>국가자격 1·2급 · 애견협회</small></button>
+    <button class="tile" onclick="go('library');setFilter('작업견 훈련')"><span class="emoji">🐕‍🦺</span><strong>작업견 훈련</strong><small>IGP 추적 · 복종 · 탐지 기초</small></button>
+  </div>
+  <div class="sectionhead"><h2>단계별 보기</h2></div>
+  <div class="stats">${['초급','중급','고급'].map(l=>`<button class="stat" style="border:1px solid var(--line);color:var(--text);text-align:left" onclick="go('library');lvf='${l}';filter='전체';render()"><span class="muted">${l}</span><b>${lessons.filter(x=>x.lv===l).length}개</b></button>`).join('')}</div>
+  <div class="sectionhead"><h2>급수별 동선 & 자격증 바로가기</h2><button class="secondary" onclick="go('library')">전체 보기</button></div>
+  <div class="card">${['bh','ob','cd','cert_gov_2','cert_gov_1','cert_assoc'].map(id=>lessons.find(x=>x.id===id)).map(x=>`<div class="training" onclick="openLesson('${x.id}')"><div class="symbol">${x.cat==='자격증 훈련'?'📜':'🧭'}</div><div class="grow"><b>${x.name}</b><span class="de">${x.de}</span><div class="muted">${x.level} · ${x.lv}</div></div><span>›</span></div>`).join('')}</div>
+  <div class="sectionhead"><h2>나의 훈련 현황</h2></div>
+  <div class="stats">
+    <div class="stat"><span class="muted">기록 수</span><b>${logs.length}회</b></div>
+    <div class="stat"><span class="muted">훈련 시간</span><b>${logs.reduce((a,b)=>a+Number(b.minutes||0),0)}분</b></div>
+    <div class="stat"><span class="muted">등록견</span><b>${dog.name?esc(dog.name):'미등록'}</b></div>
+  </div>
+  <footer>FCI·KKF·KKC 표준 규정을 바탕으로 정리한 학습 가이드입니다. 실제 응시 전 주최 기관 최신 공고를 확인하세요.</footer>`;
+}
+
+function setFilter(x){filter=x;render()}
+function setLv(x){lvf=x;render()}
+
+function library(){
+  return `<div class="eyebrow">지식 모음</div>
+    <h1>훈련사전<span class="de" style="font-size:13px">Trainingslexikon</span></h1>
+    <p class="muted">용어, 급수별 보행법·동선, 국가·협회 자격증 과정을 선택해 확인하세요.</p>
+    <input id="search" placeholder="검색 (예: BH, OB, CD1, CD2, 상보, 속보, 완보, 국가자격)" oninput="drawLessons()" value="${esc(window.q||'')}">
+    <div class="row" style="gap:6px;overflow:auto;margin:13px 0">${['전체','기초 복종','스포츠 훈련','자격증 훈련','작업견 훈련'].map(c=>`<button class="secondary" style="${filter===c?'border-color:var(--accent);color:var(--accent2)':''};white-space:nowrap" onclick="setFilter('${c}')">${c}</button>`).join('')}</div>
+    <div class="row" style="gap:6px;overflow:auto;margin:0 0 13px">${['전체','초급','중급','고급'].map(c=>`<button class="secondary" style="${lvf===c?'border-color:var(--accent);color:var(--accent2)':''};white-space:nowrap" onclick="setLv('${c}')">${c==='전체'?'전체 단계':c}</button>`).join('')}</div>
+    <div id="lessonList">${lessonCards()}</div>`;
+}
+
+function lessonCards(){
+  let q=(window.q||'').toLowerCase();
+  return lessons.filter(x=>(filter==='전체'||x.cat===filter)&&(lvf==='전체'||x.lv===lvf)&&[x.name,x.de,x.cat,x.goal,x.level].join(' ').toLowerCase().includes(q)).map(x=>`<button class="listitem" onclick="openLesson('${x.id}')">
+    <div class="row">
+      <div class="symbol">${x.cat==='자격증 훈련'?'📜':(x.grades||x.route?'🧭':'🐾')}</div>
+      <div class="grow"><b>${x.name}</b><span class="de">${x.de}</span><div class="muted">${x.cat} · ${x.level}</div></div>
+      <span class="pill accent">${x.lv}</span><span>›</span>
+    </div>
+    <div class="muted" style="margin:9px 0 0 54px">⏱ ${x.time} ${x.grades?'🧭 급수별 동선 · ':''}준비물: ${x.gear}</div>
+  </button>`).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
+}
+
+function drawLessons(){window.q=$('#search').value;$('#lessonList').innerHTML=lessonCards()}
+
+function lessonDetail(x){
+  let routeSection = '';
+  if (x.grades && x.grades.length) {
+    const g = x.grades[selectedGrade] || x.grades[0];
+    routeSection = `
+      <div class="sectionhead"><h2>🧭 급수별 과목 및 평가 동선</h2><span class="pill accent">${x.grades.length}개 과정</span></div>
+      <div class="gradetabs">
+        ${x.grades.map((item, idx) => `<button class="gradetab ${idx===selectedGrade?'active':''}" onclick="selectGrade(${idx})">${item.label}</button>`).join('')}
+      </div>
+      <div class="routebox">
+        <div style="font-weight:800;color:var(--accent2);margin-bottom:8px;font-size:12.5px">📌 ${T(g.summary)}</div>
+        <ol>${g.route.map(r=>`<li>${T(r)}</li>`).join('')}</ol>
+      </div>
+    `;
+  } else if (x.route) {
+    routeSection = `
+      <div class="sectionhead"><h2>🧭 훈련 동선 및 평가 코스</h2><span class="pill accent">실전 흐름</span></div>
+      <div class="routebox"><ol>${x.route.map(r=>`<li>${T(r)}</li>`).join('')}</ol></div>
+    `;
+  }
+
+  const pacingSection = x.pacing ? `
+    <div class="sectionhead"><h2>👣 규정 보행법 핵심 (상보 · 속보 · 완보 · 회전)</h2></div>
+    <div class="card">
+      <div class="muted" style="margin-bottom:4px">모든 복종·동반견·지도사 실기의 감점 1순위 기준입니다.</div>
+      <div class="pacegrid">
+        ${PACING_GUIDE.map(p=>`<div class="paceitem"><b>${p.title}</b>${T(p.desc)}</div>`).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  return `<button class="secondary" onclick="selected=null;render()">← 훈련사전</button>
+    <div class="detailhero" style="margin-top:15px">
+      <div class="eyebrow">${x.cat === '자격증 훈련' ? '자격증 대비 가이드' : '훈련 가이드'}</div>
+      <h1 style="margin-bottom:0">${x.name}</h1>
+      <span class="de" style="font-size:14px;color:#cfc6ff;margin:3px 0 9px">${x.de}</span>
+      <div><span class="pill">${x.lv}</span> <span class="pill">${x.level}</span></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="muted">권장 시간</span><b>${x.time}</b></div>
+      <div class="stat"><span class="muted">구분</span><b>${x.level}</b></div>
+      <div class="stat"><span class="muted">준비물</span><b style="font-size:11.5px">${x.gear}</b></div>
+    </div>
+    <div class="sectionhead"><h2>훈련 · 평가 목적</h2></div>
+    <div class="card" style="font-size:14px;line-height:1.9">${T(x.goal)}</div>
+    ${routeSection}
+    ${pacingSection}
+    <div class="sectionhead"><h2>단계별 준비 및 훈련 방법</h2></div>
+    <div class="card"><ol class="steps">${x.steps.map(s=>`<li>${T(s)}</li>`).join('')}</ol></div>
+    <div class="sectionhead"><h2>성공 및 합격 기준</h2></div>
+    <div class="notice">${T(x.success)}</div>
+    <div class="sectionhead"><h2>주의사항</h2></div>
+    <div class="card" style="font-size:13px;line-height:1.9">${T(x.caution)}</div>
+    <div class="sectionhead"><h2>훈련 기록 남기기</h2></div>
+    ${logForm(x.name)}`;
+}
+
+function logForm(name){
+  return `<div class="card"><form onsubmit="addLog(event,'${name}')">
+    <div class="field"><label>훈련 시간 (분)</label><input name="minutes" type="number" min="1" max="180" value="15" required></div>
+    <div class="field"><label>성공 횟수</label><input name="success" type="number" min="0" value="0" required></div>
+    <div class="field"><label>시도 횟수</label><input name="attempts" type="number" min="1" value="5" required></div>
+    <div class="field"><label>메모 (급수, 보행 속도 전환, 동선 구간, 피드백 등)</label><textarea name="memo" placeholder="예: CD1 상보→속보→완보 전환 시 줄 당김 없음, 보행 중 서 자세 3초 유지 성공"></textarea></div>
+    <button class="primary" style="width:100%">훈련 기록 저장</button>
+  </form></div>`;
+}
+
+function addLog(e,name){
+  e.preventDefault();
+  let f=new FormData(e.target);
+  let a=Number(f.get('attempts')),s=Number(f.get('success'));
+  if(s>a){alert('성공 횟수는 시도 횟수보다 클 수 없습니다.');return}
+  logs.unshift({id:Date.now(),date:new Date().toLocaleDateString('ko-KR'),name,minutes:f.get('minutes'),success:s,attempts:a,memo:f.get('memo')});
+  save();alert('훈련 기록을 저장했습니다.');go('logs');
+}
+
+function logPage(){
+  return `<div class="eyebrow">훈련 기록</div>
+    <h1>훈련 일지</h1>
+    <p class="muted">실습 데이터를 쌓아 훈련 과정을 돌아보세요.</p>
+    <div class="stats">
+      <div class="stat"><span class="muted">총 기록</span><b>${logs.length}회</b></div>
+      <div class="stat"><span class="muted">누적 시간</span><b>${logs.reduce((a,b)=>a+Number(b.minutes),0)}분</b></div>
+      <div class="stat"><span class="muted">성공률</span><b>${logs.reduce((a,b)=>a+b.success,0)}/${logs.reduce((a,b)=>a+b.attempts,0)||0}</b></div>
+    </div>
+    <div class="sectionhead"><h2>최근 기록</h2><button class="secondary" onclick="exportLogs()">내보내기</button></div>
+    ${logs.length?logs.map(l=>`<div class="listitem"><div class="row between"><div><b>${l.name}</b>${deOf(l.name)?`<span class="de">${deOf(l.name)}</span>`:''}</div><span class="muted">${l.date}</span></div><p class="muted">⏱ ${l.minutes}분  성공 ${l.success}/${l.attempts}</p>${l.memo?`<div style="font-size:13px;line-height:1.6">${esc(l.memo)}</div>`:''}<button class="secondary" style="margin-top:10px" onclick="deleteLog(${l.id})">삭제</button></div>`).join(''):'<div class="empty">아직 기록이 없습니다.<br>훈련사전에서 훈련을 선택해 첫 기록을 남겨보세요.</div>'}`;
+}
+
+function deleteLog(id){if(confirm('이 기록을 삭제할까요?')){logs=logs.filter(x=>x.id!==id);save();render()}}
+function exportLogs(){let blob=new Blob([JSON.stringify(logs,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='k9-training-logs.json';a.click();URL.revokeObjectURL(a.href)}
+
+function dogPage(){
+  return `<div class="eyebrow">반려견 프로필</div>
+    <h1>내 반려견</h1>
+    <p class="muted">훈련할 반려견의 기본 정보를 관리합니다.</p>
+    <div class="card"><form onsubmit="saveDog(event)">
+      <div class="field"><label>이름</label><input name="name" value="${esc(dog.name)}" placeholder="예: 쿠로"></div>
+      <div class="field"><label>견종</label><input name="breed" value="${esc(dog.breed)}" placeholder="예: 벨지안 말리노이즈"></div>
+      <div class="field"><label>나이</label><input name="age" value="${esc(dog.age)}" placeholder="예: 15개월"></div>
+      <div class="field"><label>훈련 목표</label><select name="goal">${['기초 복종','BH 동반견 시험','OB 오비디언스 (비기너~3급)','CD 컴패니언 도그 (CD1~CD3)','반려견행동지도사 2급(국가)','반려견행동지도사 1급(국가)','애견협회 반려견지도사','IGP 작업견 훈련'].map(x=>`<option ${dog.goal===x?'selected':''}>${x}</option>`).join('')}</select></div>
+      <button class="primary" style="width:100%">프로필 저장</button>
+    </form></div>
+    <div class="sectionhead"><h2>훈련 관리 팁</h2></div>
+    <div class="notice">보행법(상보·속보·완보)과 90°/180° 방향 전환은 5분 이내의 짧은 세션으로 정확도를 높인 뒤, 실제 시험 동선 순서대로 연결해 주 2~3회 모의 주행하는 것이 효과적입니다.</div>`;
+}
+
+function saveDog(e){e.preventDefault();let f=new FormData(e.target);dog={name:f.get('name'),breed:f.get('breed'),age:f.get('age'),goal:f.get('goal')};save();alert('반려견 프로필을 저장했습니다.');render()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+</body>
+</html>
